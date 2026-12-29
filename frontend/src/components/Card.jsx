@@ -7,7 +7,7 @@ import ButtonLink from './ButtonLink'
 function Card({ title, description, image, action, isWide, children }) {
   return (
     <article className={`h-full ${isWide ? 'grid items-center gap-x-8 gap-y-5 sm:grid-cols-[3fr_2fr]' : 'flex flex-col'}`}>
-      {image && <img src={image} alt="" className="w-full rounded-2xl" />}
+      {image && <img src={image} alt="" className="aspect-10/7 w-full rounded-2xl" />}
       <div className={`flex flex-1 flex-col items-start ${image && !isWide ? 'pt-6' : ''}`}>
         <h3 className="text-2xl sm:text-3xl">{title}</h3>
         <p className="mt-2 max-w-xl">{description}</p>

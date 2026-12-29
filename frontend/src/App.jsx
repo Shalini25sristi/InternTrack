@@ -1,7 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import SessionProvider from './context/SessionProvider'
-import About from './pages/About'
 import Account from './pages/Account'
 import AddApplication from './pages/AddApplication'
 import ApplicationDetails from './pages/ApplicationDetails'
@@ -21,7 +20,7 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/dashboard/add" element={<AddApplication />} />
             <Route path="/dashboard/applications/:id" element={<ApplicationDetails />} />
-            <Route path="/about" element={<About />} />
+            <Route path="/about" element={<Navigate to="/#about" replace />} />
             {['login', 'signup'].flatMap((action) => [
               <Route key={action} path={`/${action}`} element={<Navigate to={`/${action}/student`} replace />} />,
               ...['student', 'mentor'].map((role) => (

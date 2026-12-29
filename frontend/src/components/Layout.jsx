@@ -5,11 +5,15 @@ import Navbar from './Navbar'
 
 // Every page is shown between the same Navbar and Footer.
 function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  // Choosing the same link again should scroll again, so links with a # also watch the key.
+  const linkKey = hash && key
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash, linkKey])
 
   return (
     <div className="flex min-h-screen flex-col">

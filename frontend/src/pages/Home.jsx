@@ -1,9 +1,11 @@
+import AboutSection from '../components/AboutSection'
 import ButtonLink from '../components/ButtonLink'
 import Card from '../components/Card'
 import Hero from '../components/Hero'
 import JourneyScene from '../components/JourneyScene'
 import ProofPreview from '../components/ProofPreview'
 import Ticket from '../components/Ticket'
+import { platforms } from '../data/platforms'
 import { sampleApplications } from '../data/sample'
 
 const mainFeature = {
@@ -18,7 +20,7 @@ const features = [
     title: 'A resume for each role',
     description: 'Soon you will keep separate versions, and see which one you sent.',
     image: '/images/resume.svg',
-    action: { label: 'Read how it will work', to: '/about' },
+    action: { label: 'Read how it will work', to: '/#about' },
   },
   {
     title: 'A mentor you choose',
@@ -34,7 +36,7 @@ function Home() {
       <title>InternTrack: know where every application stands</title>
       <Hero
         headline="Know where every application stands"
-        subheadline="Search live internships, open every other job website from one page, and follow each application until you hear back."
+        subheadline={`${platforms.length} internship websites and live listings on one page. Add the ones you like, and follow each application until you hear back.`}
         ctaLabel="Find internships"
         ctaTo="/opportunities"
       >
@@ -91,6 +93,8 @@ function Home() {
         <h2 className="max-w-xl text-4xl tracking-[-0.01em] text-carriage">Start with one internship</h2>
         <ButtonLink to="/signup">Create your account</ButtonLink>
       </section>
+
+      <AboutSection />
     </>
   )
 }

@@ -4,7 +4,7 @@ import { useSession } from '../context/session'
 const links = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/opportunities', label: 'Find internships' },
-  { to: '/about', label: 'About' },
+  { to: '/#about', label: 'About' },
 ]
 
 // The LinkedIn and Instagram links are placeholders until InternTrack has its own pages.

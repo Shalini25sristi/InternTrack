@@ -1,15 +1,15 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useSession } from '../context/session'
 
 const links = [
   { to: '/', label: 'Home' },
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/opportunities', label: 'Find internships' },
-  { to: '/about', label: 'About' },
+  { to: '/#about', label: 'About' },
 ]
 
-function linkStyle({ isActive }) {
+function linkStyle(isActive) {
   const line = isActive ? 'border-carriage' : 'border-transparent hover:border-carriage/30'
   return `inline-block border-b-2 py-1 ${line}`
 }
@@ -17,6 +17,7 @@ function linkStyle({ isActive }) {
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const { user } = useSession()
+  const { pathname, hash } = useLocation()
   const closeMenu = () => setIsOpen(false)
 
   const accountLink = 'rounded-full bg-carriage px-5 pt-2 pb-1.5 font-medium text-white transition-colors hover:bg-carriage-light'
@@ -58,13 +59,16 @@ function Navbar() {
           id="main-links"
           className={`${isOpen ? 'flex' : 'hidden'} w-full flex-col items-start gap-3 pt-5 pb-2 md:flex md:w-auto md:flex-row md:items-center md:gap-9 md:p-0`}
         >
-          {links.map((link) => (
-            <li key={link.to}>
-              <NavLink to={link.to} onClick={closeMenu} className={linkStyle}>
-                {link.label}
-              </NavLink>
-            </li>
-          ))}
+          {links.map((link) => {
+            const isActive = link.to.startsWith('/#') || link.to === '/' ? pathname + hash === link.to : pathname.startsWith(link.to)
+            return (
+              <li key={link.to}>
+                <Link to={link.to} onClick={closeMenu} aria-current={isActive ? 'page' : undefined} className={linkStyle(isActive)}>
+                  {link.label}
+                </Link>
+              </li>
+            )
+          })}
           {!user && (
             <li className="md:hidden lg:block">
               <Link to="/signup" onClick={closeMenu} className={accountLink}>
