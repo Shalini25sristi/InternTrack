@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/overpass';
+
+/* InternTrack design tokens: colours come from Indian railway station boards and signals */
+@theme {
+  --font-sans: 'Overpass Variable', system-ui, sans-serif;
+  --color-board: #ffd01f;
+  --color-ink: #14204a;
+  --color-coach: #1f4e9e;
+  --color-signal: #1b7f45;
+  --color-stop: #b52d24;
+  --color-platform: #edf2f9;
+  --animate-depart: depart 900ms ease-out both;
+
+  @keyframes depart {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-coach;
+  }
+}
