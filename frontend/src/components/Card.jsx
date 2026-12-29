@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
 
-// "image" and "action" are optional. An action looks like { label, to }.
+const linkStyle =
+  'mt-4 inline-block py-2 font-bold text-coach underline decoration-2 underline-offset-4 hover:text-ink'
+const buttonStyle = 'inline-block rounded-md bg-ink px-5 pt-3 pb-2 font-bold text-white hover:bg-coach'
+
+// "image" and "action" are optional. An action looks like { label, to, isButton }.
 // "children" lets a page add extra content inside the card.
 function Card({ title, description, image, action, children }) {
   return (
@@ -11,12 +15,12 @@ function Card({ title, description, image, action, children }) {
         <p className="mt-2 leading-relaxed">{description}</p>
         {children && <div className="mt-5 w-full">{children}</div>}
         {action && (
-          <Link
-            to={action.to}
-            className="mt-4 inline-block py-2 font-bold text-coach underline decoration-2 underline-offset-4 hover:text-ink"
-          >
-            {action.label}
-          </Link>
+          <div className={action.isButton ? 'mt-auto pt-6' : ''}>
+            <Link to={action.to} className={action.isButton ? buttonStyle : linkStyle}>
+              {action.label}
+              {action.isButton && <span className="sr-only">: {title}</span>}
+            </Link>
+          </div>
         )}
       </div>
     </article>
