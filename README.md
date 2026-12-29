@@ -2,7 +2,7 @@
 
 InternTrack helps students track applications from every job site, get mentor guidance and tailor resumes with an AI agent.
 
-> Status: planning and project setup. The features below are planned, not built yet.
+> Status: the frontend skeleton is running with sample data. The features below are planned, not built yet.
 
 ## Planned Features
 
@@ -19,7 +19,7 @@ Students always submit applications themselves on the original website.
 
 | Part | Technology |
 |---|---|
-| Frontend | React |
+| Frontend | React, Vite, React Router |
 | Styling | Tailwind CSS |
 | Backend | Node.js, Express |
 | Database | PostgreSQL |
@@ -37,4 +37,15 @@ InternTrack/
 └── README.md
 ```
 
-## Setup — coming soon
+## Setup
+
+You need Node.js 22 or newer.
+
+```bash
+git clone https://github.com/Shalini25sristi/InternTrack.git
+cd InternTrack/frontend
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173. Backend setup steps are coming soon.
