@@ -3,6 +3,7 @@ import ButtonLink from '../components/ButtonLink'
 import DepartureBoard from '../components/DepartureBoard'
 import FilterButtons from '../components/FilterButtons'
 import JourneyChart from '../components/JourneyChart'
+import MyWebsites from '../components/MyWebsites'
 import PageHeader from '../components/PageHeader'
 import Ticket from '../components/Ticket'
 import { useApplications, useSession } from '../context/session'
@@ -42,6 +43,7 @@ function Dashboard() {
             </ButtonLink>
           </div>
         </section>
+        <MyWebsites />
       </>
     )
   }
@@ -86,6 +88,8 @@ function Dashboard() {
           </div>
         </div>
       </section>
+
+      {isStudent && <MyWebsites />}
 
       {/* A line needs at least two stages, so the chart waits until something has moved. */}
       {applications.some((application) => application.history.length > 1) && (

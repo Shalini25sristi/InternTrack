@@ -41,7 +41,8 @@ function Profile() {
   function saveAccess(event) {
     event.preventDefault()
     const form = new FormData(event.target)
-    const access = {}
+    // Keeps the websites that were added from the directory.
+    const access = { ...user.platforms }
     for (const { id } of platforms.filter((platform) => platform.hasProfile)) {
       access[id] = { profile: form.get(`profile-${id}`).trim(), allowed: form.has(`allow-${id}`) }
     }
@@ -81,7 +82,7 @@ function Profile() {
           <div className="mx-auto grid w-full max-w-7xl gap-x-16 gap-y-8 px-5 py-14 sm:px-8 lg:grid-cols-3 lg:py-20">
             <div>
               <h2 className="text-3xl text-carriage sm:text-4xl">Your websites</h2>
-              <p className="mt-3">Keep your profile links together, and switch on the websites you use. They get their own filter on the Find internships page.</p>
+              <p className="mt-3">Keep your profile links together, and switch on the websites you use. They appear on your dashboard. You can add more from the Find internships page.</p>
               <p className="mt-4">
                 InternTrack does not log in to these websites or read your accounts. Never enter a password here.
               </p>
@@ -94,7 +95,7 @@ function Profile() {
                   {savedForm === 'access' && (
                     <>
                       Websites saved.{' '}
-                      <Link to="/opportunities#websites" className="underline underline-offset-4">
+                      <Link to="/opportunities" className="underline underline-offset-4">
                         Find internships
                       </Link>
                     </>

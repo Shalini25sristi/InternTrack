@@ -9,7 +9,7 @@ function FilterButtons({ label, options, value, onChange }) {
           aria-pressed={value === option}
           onClick={() => onChange(option)}
           className={`cursor-pointer rounded-full px-5 pt-2 pb-1.5 transition-colors ${
-            value === option ? 'bg-carriage text-white' : 'bg-white hover:bg-berth-deep'
+            value === option ? 'bg-carriage text-white' : 'bg-white outline -outline-offset-1 outline-berth-deep hover:bg-berth-deep'
           }`}
         >
           {option}

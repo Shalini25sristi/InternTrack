@@ -1,40 +1,72 @@
 import { useState } from 'react'
-import { useSession } from '../context/session'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { useSession, useWebsites } from '../context/session'
 import { groups, platforms } from '../data/platforms'
+import AddWebsite from './AddWebsite'
+import Button from './Button'
 import FilterButtons from './FilterButtons'
+import WebsiteLink from './WebsiteLink'
 
-// Every internship website, with a link that searches it for the same role when the website allows that.
+const firstCount = 18
+
+// Every internship website, with a button beside each one that adds it to the student's own list.
 function WebsiteDirectory({ role }) {
   const { user } = useSession()
+  const { websites, isAdded, toggleWebsite, addOwnWebsite } = useWebsites()
+  const navigate = useNavigate()
+  const location = useLocation()
   const [filter, setFilter] = useState('All')
+  const [isShowingAll, setIsShowingAll] = useState(false)
 
-  const mine = platforms.filter((platform) => user?.platforms?.[platform.id]?.allowed)
-  const filters = ['All', ...(mine.length ? ['My websites'] : []), ...groups]
-  const shown = filter === 'My websites' ? mine : platforms.filter((platform) => filter === 'All' || platform.group === filter)
-  const words = role || 'internship'
+  const matching =
+    filter === 'My websites' ? websites : platforms.filter((platform) => filter === 'All' || platform.group === filter)
+  const shown = filter === 'All' && !isShowingAll ? matching.slice(0, firstCount) : matching
+
+  // Only students have a list. Others are asked to create an account, then come back here.
+  function forStudents(action) {
+    if (user?.role === 'student') return action()
+    navigate('/signup/student', {
+      state: { from: location.pathname + location.search, reason: 'Create a student account to keep your own list of websites.' },
+    })
+  }
 
   return (
     <>
-      <FilterButtons label="Filter websites" options={filters} value={filter} onChange={setFilter} />
-      <ul className="mt-8 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((platform) => (
-          <li key={platform.id} className="border-t border-berth-deep">
-            <a
-              href={platform.search ? platform.search(words) : platform.page}
-              target="_blank"
-              rel="noreferrer"
-              className="group block h-full py-5"
-            >
-              <span className="block font-display text-2xl text-carriage">{platform.name}</span>
-              <span className="mt-1 block">{platform.about}</span>
-              <span className="mt-2 block text-leaf underline decoration-1 underline-offset-6 group-hover:text-carriage">
-                {platform.search ? (role ? `Search for ${role}` : 'Search internships') : 'Open website'}
-                <span className="sr-only"> on {platform.name}, opens in a new tab</span>
-              </span>
-            </a>
+      <FilterButtons label="Filter websites" options={['All', 'My websites', ...groups]} value={filter} onChange={setFilter} />
+      <p role="status" className="mt-6 mb-4 text-soft">
+        Showing {shown.length} of {matching.length} websites. You have added {websites.length}.
+      </p>
+
+      {matching.length === 0 && (
+        <p className="mb-10 max-w-2xl text-xl">You have not added a website yet. Choose All, then press Add beside the ones you like.</p>
+      )}
+      <ul className="grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
+        {shown.map((website) => (
+          <li key={website.id} className="flex items-center justify-between gap-4 border-t border-berth-deep py-5">
+            <WebsiteLink website={website} role={role} />
+            <div className="shrink-0">
+              <Button tone={isAdded(website) ? 'soft' : 'outline'} onClick={() => forStudents(() => toggleWebsite(website))}>
+                {isAdded(website) ? 'Remove' : 'Add'}
+                <span className="sr-only"> {website.name}</span>
+              </Button>
+            </div>
           </li>
         ))}
       </ul>
+      {shown.length < matching.length && (
+        <div className="mt-6">
+          <Button onClick={() => setIsShowingAll(true)}>Show all {matching.length} websites</Button>
+        </div>
+      )}
+
+      <AddWebsite
+        onAdd={(name, page) =>
+          forStudents(() => {
+            addOwnWebsite(name, page)
+            setFilter('My websites')
+          })
+        }
+      />
     </>
   )
 }

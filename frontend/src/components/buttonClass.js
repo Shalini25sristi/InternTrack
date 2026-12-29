@@ -1,6 +1,7 @@
 const styles = {
   dark: 'border-carriage bg-carriage text-white hover:bg-carriage-light',
   outline: 'border-carriage text-carriage hover:bg-berth',
+  soft: 'border-berth-deep bg-berth text-carriage hover:bg-berth-deep',
 }
 
 // Buttons and links to other websites share this, so they all look the same.
