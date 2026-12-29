@@ -1,10 +1,12 @@
 import { platforms } from '../data/platforms'
 
-// Lets a student add a profile link for each website and choose which ones InternTrack may use.
+const profilePlatforms = platforms.filter((platform) => platform.hasProfile)
+
+// Lets a student add a profile link for each website and mark the ones they use.
 function PlatformAccess({ saved = {} }) {
   return (
     <ul>
-      {platforms.map((platform) => (
+      {profilePlatforms.map((platform) => (
         <li
           key={platform.id}
           className="grid items-end gap-x-8 gap-y-4 border-t border-berth-deep py-6 sm:grid-cols-[1fr_auto] lg:grid-cols-[10rem_1fr_auto] lg:items-center"
@@ -32,7 +34,7 @@ function PlatformAccess({ saved = {} }) {
               className="relative h-8 w-14 shrink-0 cursor-pointer appearance-none rounded-full border border-soft bg-white transition-colors before:absolute before:top-1 before:left-1 before:size-5.5 before:rounded-full before:bg-soft before:transition-transform checked:border-leaf checked:bg-leaf checked:before:translate-x-6 checked:before:bg-white"
             />
             <span>
-              Allow <span className="sr-only">{platform.name}</span>
+              I use this <span className="sr-only">{platform.name}</span>
             </span>
           </label>
         </li>
