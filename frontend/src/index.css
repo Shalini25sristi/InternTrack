@@ -1,30 +1,44 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/overpass';
+@import '@fontsource/marcellus';
+@import '@fontsource-variable/anek-latin';
 
-/* InternTrack design tokens: colours come from Indian railway station boards and signals */
+/* InternTrack design tokens. The colours come from classic Indian train carriages:
+   maroon paint outside, pale green compartments inside and brass fittings. */
 @theme {
-  --font-sans: 'Overpass Variable', system-ui, sans-serif;
-  --color-board: #ffd01f;
-  --color-ink: #14204a;
-  --color-coach: #1f4e9e;
-  --color-signal: #1b7f45;
-  --color-stop: #b52d24;
-  --color-platform: #edf2f9;
-  --animate-depart: depart 900ms ease-out both;
+  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
+  --font-display: 'Marcellus', Georgia, serif;
+  --color-carriage: #4a1026;
+  --color-carriage-light: #6b2a41;
+  --color-berth: #dfeae4;
+  --color-berth-deep: #b9cfc4;
+  --color-brass: #e0b25c;
+  --color-leaf: #1f5f4b;
+  --color-ink: #2b0f1b;
+  --color-soft: #66505a;
+  --animate-journey: journey 1800ms cubic-bezier(0.6, 0, 0.2, 1) both;
 
-  @keyframes depart {
+  @keyframes journey {
     from {
-      transform: scaleX(0);
+      clip-path: inset(-20px 100% -20px -20px);
+    }
+    to {
+      clip-path: inset(-20px -20px -20px -20px);
     }
   }
 }
 
 @layer base {
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-white font-sans text-lg leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-tight font-normal text-balance;
   }
 
   :focus-visible {
-    @apply outline-3 outline-offset-3 outline-coach;
+    @apply rounded-sm outline-2 outline-offset-4 outline-current;
   }
 }

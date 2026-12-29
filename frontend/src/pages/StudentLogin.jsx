@@ -18,6 +18,7 @@ function StudentLogin() {
   return (
     <LoginLayout
       title="Student login"
+      tone="student"
       intro="Log in to see your applications, resumes and mentor feedback."
       abilities={abilities}
       otherLogin={{ question: 'Are you a mentor?', label: 'Go to mentor login', to: '/login/mentor' }}
@@ -28,7 +29,7 @@ function StudentLogin() {
         notReadyMessage={
           <>
             Student accounts are not open yet, so nothing was sent or saved.{' '}
-            <Link to="/dashboard" className="font-bold underline underline-offset-4">
+            <Link to="/dashboard" className="underline underline-offset-4">
               Open the sample dashboard
             </Link>
           </>

@@ -1,16 +1,11 @@
-const tones = {
-  board: 'border-ink bg-board',
-  coach: 'border-board bg-coach text-white',
-}
-
-// "tone" changes the colour. "back" is an optional link shown above the title.
-function PageHeader({ title, tone = 'board', back, children }) {
+// "back" is an optional link shown above the title.
+function PageHeader({ title, back, children }) {
   return (
-    <header className={`border-b-8 ${tones[tone]}`}>
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    <header className="bg-berth">
+      <div className="mx-auto w-full max-w-7xl px-5 pt-10 pb-12 sm:px-8 lg:pt-14 lg:pb-16">
         {back}
-        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed">{children}</p>
+        <h1 className="text-5xl tracking-[-0.02em] text-carriage sm:text-6xl">{title}</h1>
+        <p className="mt-4 max-w-2xl text-xl">{children}</p>
       </div>
     </header>
   )

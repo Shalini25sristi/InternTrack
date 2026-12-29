@@ -35,8 +35,8 @@ const year = new Date().getFullYear()
 
 function Footer() {
   return (
-    <footer className="mt-auto bg-ink text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
+    <footer className="mt-auto bg-carriage text-berth">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
         <p>© {year} InternTrack, by Shalini Sristi</p>
 
         <nav aria-label="Footer">
@@ -59,14 +59,14 @@ function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={social.label}
-                className="grid size-11 place-items-center rounded-full hover:bg-white/15"
+                className="grid size-11 place-items-center rounded-full hover:bg-carriage-light"
               >
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="size-6 fill-none stroke-current stroke-2"
+                  className="size-6 fill-none stroke-current stroke-[1.5]"
                 >
                   {social.icon}
                 </svg>

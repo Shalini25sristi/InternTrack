@@ -7,7 +7,7 @@ function NotFound() {
       <title>Page not found | InternTrack</title>
       <PageHeader title="Page not found">
         This address does not match any page.{' '}
-        <Link to="/" className="font-bold underline underline-offset-4">
+        <Link to="/" className="underline underline-offset-4">
           Go to the home page
         </Link>
       </PageHeader>

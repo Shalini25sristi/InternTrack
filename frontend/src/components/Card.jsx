@@ -1,25 +1,28 @@
 import { Link } from 'react-router-dom'
-
-const linkStyle =
-  'mt-4 inline-block py-2 font-bold text-coach underline decoration-2 underline-offset-4 hover:text-ink'
-const buttonStyle = 'inline-block rounded-md bg-ink px-5 pt-3 pb-2 font-bold text-white hover:bg-coach'
+import ButtonLink from './ButtonLink'
 
 // "image" and "action" are optional. An action looks like { label, to, isButton }.
 // "children" lets a page add extra content inside the card.
-function Card({ title, description, image, action, children }) {
+// "isWide" puts the image beside the text on larger screens.
+function Card({ title, description, image, action, isWide, children }) {
   return (
-    <article className="flex h-full flex-col border-t-6 border-coach bg-white">
-      {image && <img src={image} alt="" className="aspect-2/1 w-full object-cover" />}
-      <div className="flex flex-1 flex-col items-start pt-5">
-        <h3 className="text-2xl font-bold">{title}</h3>
-        <p className="mt-2 leading-relaxed">{description}</p>
-        {children && <div className="mt-5 w-full">{children}</div>}
-        {action && (
-          <div className={action.isButton ? 'mt-auto pt-6' : ''}>
-            <Link to={action.to} className={action.isButton ? buttonStyle : linkStyle}>
+    <article className={`h-full ${isWide ? 'grid items-center gap-x-8 gap-y-5 sm:grid-cols-[3fr_2fr]' : 'flex flex-col'}`}>
+      {image && <img src={image} alt="" className="w-full rounded-2xl" />}
+      <div className={`flex flex-1 flex-col items-start ${image && !isWide ? 'pt-6' : ''}`}>
+        <h3 className="text-2xl sm:text-3xl">{title}</h3>
+        <p className="mt-2 max-w-xl">{description}</p>
+        {children && <div className="mt-6 w-full">{children}</div>}
+        {action && !action.isButton && (
+          <Link to={action.to} className="mt-3 py-1 text-leaf underline decoration-1 underline-offset-6 hover:text-carriage">
+            {action.label}
+          </Link>
+        )}
+        {action?.isButton && (
+          <div className="mt-auto pt-7">
+            <ButtonLink to={action.to}>
               {action.label}
-              {action.isButton && <span className="sr-only">: {title}</span>}
-            </Link>
+              <span className="sr-only">: {title}</span>
+            </ButtonLink>
           </div>
         )}
       </div>

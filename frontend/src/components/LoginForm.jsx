@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const inputStyle = 'mt-1 block w-full rounded-md border-2 border-ink/50 bg-white px-4 pt-3 pb-2 text-lg'
+const inputStyle = 'mt-2 block w-full rounded-xl border border-soft bg-white px-4 pt-3.5 pb-3 text-xl'
 
 // Shared by the student and mentor login pages. "fields" decides which inputs are shown.
 function LoginForm({ fields, buttonLabel, notReadyMessage }) {
@@ -17,7 +17,7 @@ function LoginForm({ fields, buttonLabel, notReadyMessage }) {
     <form onSubmit={handleSubmit} className="space-y-6">
       {fields.map((field) => (
         <div key={field.name}>
-          <label htmlFor={field.name} className="font-bold">
+          <label htmlFor={field.name} className="text-xl font-medium">
             {field.label}
           </label>
           <input
@@ -30,16 +30,16 @@ function LoginForm({ fields, buttonLabel, notReadyMessage }) {
             className={inputStyle}
           />
           {field.hint && (
-            <p id={`${field.name}-hint`} className="mt-1">
+            <p id={`${field.name}-hint`} className="mt-2 text-soft">
               {field.hint}
             </p>
           )}
         </div>
       ))}
-      <button type="submit" className="w-full cursor-pointer rounded-md bg-ink px-6 pt-4 pb-3 text-lg font-bold text-white hover:bg-coach">
+      <button type="submit" className="w-full cursor-pointer rounded-full bg-carriage px-7 pt-4 pb-3.5 text-xl font-medium text-white transition-colors hover:bg-carriage-light">
         {buttonLabel}
       </button>
-      <div role="status">{message && <p className="border-l-6 border-board bg-platform px-4 py-3 leading-relaxed">{message}</p>}</div>
+      <div role="status">{message && <p className="rounded-xl bg-berth px-5 py-4">{message}</p>}</div>
     </form>
   )
 }

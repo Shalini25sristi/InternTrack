@@ -24,7 +24,7 @@ function MentorLogin() {
   return (
     <LoginLayout
       title="Mentor login"
-      tone="coach"
+      tone="mentor"
       intro="Log in to see student requests and the applications shared with you."
       abilities={abilities}
       otherLogin={{ question: 'Are you a student?', label: 'Go to student login', to: '/login/student' }}
