@@ -5,7 +5,9 @@ import ApplicationDetails from './pages/ApplicationDetails'
 import Dashboard from './pages/Dashboard'
 import Home from './pages/Home'
 import Login from './pages/Login'
+import MentorLogin from './pages/MentorLogin'
 import NotFound from './pages/NotFound'
+import StudentLogin from './pages/StudentLogin'
 
 function App() {
   return (
@@ -17,6 +19,8 @@ function App() {
           <Route path="/dashboard/applications/:id" element={<ApplicationDetails />} />
           <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/login/student" element={<StudentLogin />} />
+          <Route path="/login/mentor" element={<MentorLogin />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
