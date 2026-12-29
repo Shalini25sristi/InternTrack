@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
+import { platforms } from '../data/platforms'
 import { searchListings } from '../utils/listings'
 import Button from './Button'
+import { buttonClass } from './buttonClass'
 import ListingRow from './ListingRow'
+
+const bigWebsites = platforms.filter((platform) => ['linkedin', 'internshala', 'naukri', 'indeed'].includes(platform.id))
 
 // Real internships that match the search words.
 function LiveListings({ role, city, region }) {
@@ -12,11 +16,14 @@ function LiveListings({ role, city, region }) {
   const isLoading = result.key !== key
 
   useEffect(() => {
-    const controller = new AbortController()
-    searchListings(region, { role, city, page: 1, signal: controller.signal })
-      .then((found) => !controller.signal.aborted && setResult({ key, page: 1, ...found }))
-      .catch(() => !controller.signal.aborted && setResult({ key, hasFailed: true, listings: [] }))
-    return () => controller.abort()
+    // An answer that arrives after the search has changed is ignored.
+    let isCurrent = true
+    searchListings(region, { role, city, page: 1 })
+      .then((found) => isCurrent && setResult({ key, page: 1, ...found }))
+      .catch(() => isCurrent && setResult({ key, hasFailed: true, listings: [] }))
+    return () => {
+      isCurrent = false
+    }
   }, [key, role, city, region])
 
   async function showMore() {
@@ -36,12 +43,17 @@ function LiveListings({ role, city, region }) {
     setIsLoadingMore(false)
   }
 
+  const best = isLoading ? [] : result.listings.filter((listing) => listing.match === 'best')
+  const related = isLoading ? [] : result.listings.filter((listing) => listing.match === 'related')
+
   return (
     <>
       <h2 className="text-3xl text-carriage sm:text-4xl">{role ? `Internships for “${role}”` : 'Newest internships'}</h2>
       <p role="status" className="mt-2 mb-7 text-soft">
         {isLoading && `Looking for internships${region === 'europe' ? '. Europe can take up to 20 seconds' : ''}`}
-        {!isLoading && !result.hasFailed && `Showing ${result.listings.length}${result.hasMore ? ', with more to load' : ''}`}
+        {!isLoading && !result.hasFailed && role && `${best.length} best ${best.length === 1 ? 'match' : 'matches'} and ${related.length} related`}
+        {!isLoading && !result.hasFailed && !role && `Showing ${best.length}`}
+        {!isLoading && result.hasMore && ', with more to load'}
       </p>
 
       {!isLoading && result.hasFailed && (
@@ -50,19 +62,28 @@ function LiveListings({ role, city, region }) {
           <Button onClick={() => setAttempt(attempt + 1)}>Try again</Button>
         </div>
       )}
-      {!isLoading && !result.hasFailed && result.listings.length === 0 && (
-        <p className="max-w-2xl rounded-2xl bg-berth p-7 text-xl">
+      {!isLoading && !result.hasFailed && best.length === 0 && (
+        <p className="mb-8 max-w-2xl rounded-2xl bg-berth p-7 text-xl">
           {result.hasMore
-            ? 'Nothing in the newest listings matches yet. Show more to look further back, or try one broader word.'
-            : 'Nothing matches all of those words here today. Try one broader word, such as Software, or search the Websites tab.'}
+            ? 'Nothing in the newest listings is a close match. Show more to look further back.'
+            : 'No internship here is a close match today. The websites below have many more.'}
         </p>
       )}
-      {!isLoading && (
-        <ul>
-          {result.listings.map((listing) => (
-            <ListingRow key={listing.id} listing={listing} />
-          ))}
-        </ul>
+      <ul>
+        {best.map((listing) => (
+          <ListingRow key={listing.id} listing={listing} />
+        ))}
+      </ul>
+      {related.length > 0 && (
+        <>
+          <h3 className="mt-10 text-3xl text-carriage">Related internships</h3>
+          <p className="mt-2 mb-6 text-soft">The same kind of work, or the skills mention it. Read the details before you apply.</p>
+          <ul>
+            {related.map((listing) => (
+              <ListingRow key={listing.id} listing={listing} />
+            ))}
+          </ul>
+        </>
       )}
       {!isLoading && result.hasMore && (
         <div className="flex flex-wrap items-center gap-5 pt-8">
@@ -70,6 +91,21 @@ function LiveListings({ role, city, region }) {
             {isLoadingMore ? 'Loading more' : 'Show more internships'}
           </Button>
           <p role="alert">{result.moreFailed && !isLoadingMore && 'More internships did not load. Try again.'}</p>
+        </div>
+      )}
+      {role && !isLoading && (
+        <div className="mt-12 rounded-2xl bg-berth p-6 sm:p-9">
+          <h3 className="text-3xl text-carriage">Search “{role}” on bigger websites</h3>
+          <ul className="mt-5 flex flex-wrap gap-3">
+            {bigWebsites.map((website) => (
+              <li key={website.id}>
+                <a href={website.search(`${role} internship`)} target="_blank" rel="noreferrer" className={buttonClass('outline')}>
+                  {website.name}
+                  <span className="sr-only">, opens in a new tab</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
       <p className="mt-10 max-w-3xl text-soft">

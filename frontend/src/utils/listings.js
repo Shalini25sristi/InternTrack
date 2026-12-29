@@ -1,3 +1,5 @@
+import { rankListings } from './matching.js'
+
 // Real internships from two websites that let other apps show their listings.
 // Both ask for a link back to the original page, where the student applies.
 const youth4workUrl = 'https://mcp.youth4work.com/api/v1/public/tools/search_jobs'
@@ -6,9 +8,8 @@ const arbeitnowUrl = 'https://www.arbeitnow.com/api/job-board-api'
 const isWebLink = (url) => /^https?:\/\//.test(url)
 
 // Gives up after 30 seconds, so a slow website never leaves the student waiting.
-async function getJson(url, { signal, ...options } = {}) {
-  const timeout = AbortSignal.timeout(30000)
-  const response = await fetch(url, { ...options, signal: signal ? AbortSignal.any([signal, timeout]) : timeout })
+async function getJson(url, options) {
+  const response = await fetch(url, { ...options, signal: AbortSignal.timeout(30000) })
   if (!response.ok) throw new Error(`The website answered with ${response.status}`)
   return response.json()
 }
@@ -20,33 +21,59 @@ function readSalary(range) {
   return `₹${!high || low === high ? low : `${low} to ${high}`} lakh a year`
 }
 
-async function searchIndia({ role, city, page, signal }) {
-  // The website matches every word, so "marketing intern" works better as "marketing".
-  const query = role.replace(/\b(interns?|internships?)\b/gi, '').trim()
-  const data = await getJson(youth4workUrl, {
+const pageSize = 20
+let indiaListings
+
+function getIndiaPage(page) {
+  return getJson(youth4workUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ type: 'internship', page, ...(query && { query }), ...(city && { city }) }),
-    signal,
+    body: JSON.stringify({ type: 'internship', page }),
   })
+}
 
-  const listings = data.results
-    // Some experienced jobs are listed as internships by mistake.
-    .filter((job) => isWebLink(job.url) && !(parseInt(job.experienceYears, 10) >= 3))
-    .map((job) => ({
-      id: `youth4work-${job.id}`,
-      role: job.title,
-      company: job.company,
-      location: job.city,
-      stipend: readSalary(job.salaryLakhsPerYear),
-      skills: job.skills ? job.skills.split(',').map((skill) => skill.trim()) : [],
-      isGovernment: job.government,
-      posted: job.posted,
-      url: job.url,
-      source: 'Youth4work',
-    }))
+// The website's own search also matches company names, so every internship is loaded once and ranked here.
+// There are only a few pages. The limit of 10 protects the website if that ever changes.
+async function loadIndia() {
+  const jobs = []
+  for (let page = 1, hasMore = true; hasMore && page <= 10; page += 1) {
+    const data = await getIndiaPage(page)
+    jobs.push(...data.results)
+    hasMore = data.hasMore
+  }
 
-  return { listings, hasMore: data.hasMore }
+  const seen = new Set()
+  return (
+    jobs
+      // Some experienced jobs are listed as internships by mistake.
+      .filter((job) => isWebLink(job.url) && !(parseInt(job.experienceYears, 10) >= 3))
+      .map((job) => ({
+        id: `youth4work-${job.id}`,
+        role: job.title,
+        company: job.company,
+        location: job.city,
+        stipend: readSalary(job.salaryLakhsPerYear),
+        skills: job.skills ? job.skills.split(',').map((skill) => skill.trim()) : [],
+        isGovernment: job.government,
+        posted: job.posted,
+        url: job.url,
+        source: 'Youth4work',
+      }))
+      // The same internship is sometimes posted several times.
+      .filter((listing) => {
+        const name = `${listing.role}|${listing.company}|${listing.location}`.toLowerCase()
+        return !seen.has(name) && seen.add(name)
+      })
+  )
+}
+
+async function searchIndia({ role, city, page }) {
+  indiaListings ??= loadIndia().catch((error) => {
+    indiaListings = undefined
+    throw error
+  })
+  const ranked = rankListings(await indiaListings, { role, city })
+  return { listings: ranked.slice((page - 1) * pageSize, page * pageSize), hasMore: ranked.length > page * pageSize }
 }
 
 // This website has no internship filter, so each page is filtered here.
@@ -79,13 +106,7 @@ function loadEuropePage(page) {
 }
 
 async function searchEurope({ role, city, page }) {
-  const words = `${role} ${city}`.toLowerCase().replace(/\b(interns?|internships?)\b/g, '').split(/\s+/).filter(Boolean)
-  const jobs = await loadEuropePage(page)
-  const listings = jobs.filter((job) => {
-    const text = `${job.role} ${job.company} ${job.location} ${job.skills.join(' ')}`.toLowerCase()
-    return words.every((word) => text.includes(word))
-  })
-  return { listings, hasMore: page < lastEuropePage }
+  return { listings: rankListings(await loadEuropePage(page), { role, city }), hasMore: page < lastEuropePage }
 }
 
 export function searchListings(region, options) {

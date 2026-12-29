@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useApplications, useSession } from '../context/session'
 import { createApplication, moveToStage } from '../utils/applications'
-import { formatDate } from '../utils/dates'
+import { daysBetween, formatDate, todayIso } from '../utils/dates'
 import Button from './Button'
 import { buttonClass } from './buttonClass'
 
@@ -42,6 +42,7 @@ function ListingRow({ listing }) {
             {listing.stipend && `${listing.stipend}. `}
             {listing.isGovernment && 'Government. '}
             Posted {formatDate(listing.posted)} on {listing.source}.
+            {daysBetween(listing.posted, todayIso()) > 60 && ' This is an older listing, so it may be closed.'}
           </p>
           {listing.skills.length > 0 && <p className="mt-1 text-soft">Skills: {listing.skills.slice(0, 5).join(', ')}</p>}
         </div>

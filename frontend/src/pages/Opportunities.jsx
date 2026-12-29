@@ -7,7 +7,7 @@ import PageHeader from '../components/PageHeader'
 import WebsiteDirectory from '../components/WebsiteDirectory'
 import { platforms } from '../data/platforms'
 
-const suggestions = ['Marketing', 'Software', 'Finance', 'Engineering', 'Design', 'HR']
+const suggestions = ['Software', 'Data', 'Design', 'Marketing', 'Finance', 'HR', 'Engineering']
 const regions = [
   { id: 'india', label: 'India' },
   { id: 'europe', label: 'Europe' },
