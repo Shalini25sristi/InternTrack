@@ -21,6 +21,11 @@ export function todayIso() {
   return new Date().toLocaleDateString('en-CA')
 }
 
+// Internships posted more than 60 days ago may already be closed.
+export function isOldListing(postedDate) {
+  return daysBetween(postedDate, todayIso()) > 60
+}
+
 // Turns a number of days into words.
 export function daysAway(days) {
   if (days === 0) return 'Today'

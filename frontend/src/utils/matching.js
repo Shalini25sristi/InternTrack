@@ -47,12 +47,20 @@ export const fields = [
 const businessFields = ['Sales and business', 'Marketing', 'HR', 'Finance', 'Design']
 const technicalFields = ['Software', 'Data and AI']
 
-function fieldsInTitle(title) {
+export function fieldsInTitle(title) {
   const names = fields.filter((field) => field.title.test(title)).map((field) => field.name)
   // "Digital marketing for a software team" is marketing, and "Software engineer" is not mechanical or civil engineering.
   const isBusiness = names.some((name) => businessFields.includes(name))
   const isTechnical = names.some((name) => technicalFields.includes(name))
   return names.filter((name) => !(name === 'Software' && isBusiness) && !(name === 'Engineering' && (isBusiness || isTechnical)))
+}
+
+// Uses the title when it names a field, and the listed skills when it does not.
+export function fieldsOf(listing) {
+  const titleFields = fieldsInTitle(listing.role)
+  if (titleFields.length > 0) return titleFields
+  const skills = listing.skills.join(', ')
+  return fields.filter((field) => field.skills.test(skills)).map((field) => field.name)
 }
 
 // Other names for the same city.

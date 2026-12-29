@@ -67,12 +67,16 @@ async function loadIndia() {
   )
 }
 
-async function searchIndia({ role, city, page }) {
+function getIndia() {
   indiaListings ??= loadIndia().catch((error) => {
     indiaListings = undefined
     throw error
   })
-  const ranked = rankListings(await indiaListings, { role, city })
+  return indiaListings
+}
+
+async function searchIndia({ role, city, page }) {
+  const ranked = rankListings(await getIndia(), { role, city })
   return { listings: ranked.slice((page - 1) * pageSize, page * pageSize), hasMore: ranked.length > page * pageSize }
 }
 
@@ -111,4 +115,14 @@ async function searchEurope({ role, city, page }) {
 
 export function searchListings(region, options) {
   return region === 'europe' ? searchEurope(options) : searchIndia(options)
+}
+
+// Every internship from one place, for matching with a resume.
+// Europe's pages are large, so only the newest three are used, and one failed page does not lose the others.
+export async function loadAllListings(region) {
+  if (region === 'india') return getIndia()
+  const answers = await Promise.allSettled([1, 2, 3].map(loadEuropePage))
+  const pages = answers.filter((answer) => answer.status === 'fulfilled').map((answer) => answer.value)
+  if (pages.length === 0) throw new Error('No page loaded')
+  return [...new Map(pages.flat().map((listing) => [listing.id, listing])).values()]
 }
