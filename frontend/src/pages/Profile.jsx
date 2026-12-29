@@ -1,13 +1,11 @@
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
+import Button from '../components/Button'
 import Field from '../components/Field'
 import PageHeader from '../components/PageHeader'
 import PlatformAccess from '../components/PlatformAccess'
 import { useSession } from '../context/session'
 import { platforms } from '../data/platforms'
-
-const buttonStyle =
-  'cursor-pointer rounded-full bg-carriage px-7 pt-3 pb-2.5 font-medium text-white transition-colors hover:bg-carriage-light'
 
 const studentFields = [
   { name: 'name', label: 'Full name', autoComplete: 'name', required: true },
@@ -25,8 +23,9 @@ const mentorFields = [
 ]
 
 function Profile() {
-  const { user, updateUser, logOut } = useSession()
+  const { user, updateUser, logOut, removeAccount } = useSession()
   const [savedForm, setSavedForm] = useState(null)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   if (!user) return <Navigate to="/login" replace />
 
@@ -43,7 +42,7 @@ function Profile() {
     event.preventDefault()
     const form = new FormData(event.target)
     const access = {}
-    for (const { id } of platforms) {
+    for (const { id } of platforms.filter((platform) => platform.hasProfile)) {
       access[id] = { profile: form.get(`profile-${id}`).trim(), allowed: form.has(`allow-${id}`) }
     }
     updateUser({ platforms: access })
@@ -69,9 +68,7 @@ function Profile() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-5">
-            <button type="submit" className={buttonStyle}>
-              Save details
-            </button>
+            <Button type="submit">Save details</Button>
             <p role="status" className="text-leaf">
               {savedForm === 'details' && 'Details saved'}
             </p>
@@ -83,8 +80,8 @@ function Profile() {
         <section id="access" className="bg-berth/50">
           <div className="mx-auto grid w-full max-w-7xl gap-x-16 gap-y-8 px-5 py-14 sm:px-8 lg:grid-cols-3 lg:py-20">
             <div>
-              <h2 className="text-3xl text-carriage sm:text-4xl">Website access</h2>
-              <p className="mt-3">Add your profiles, then allow the websites you want on your Opportunities page.</p>
+              <h2 className="text-3xl text-carriage sm:text-4xl">Your websites</h2>
+              <p className="mt-3">Keep your profile links together, and switch on the websites you use. They get their own filter on the Find internships page.</p>
               <p className="mt-4">
                 InternTrack does not log in to these websites or read your accounts. Never enter a password here.
               </p>
@@ -92,15 +89,13 @@ function Profile() {
             <form onSubmit={saveAccess} onChange={() => setSavedForm(null)} className="lg:col-span-2">
               <PlatformAccess saved={user.platforms} />
               <div className="flex flex-wrap items-center gap-5 border-t border-berth-deep pt-8">
-                <button type="submit" className={buttonStyle}>
-                  Save access
-                </button>
+                <Button type="submit">Save websites</Button>
                 <p role="status" className="text-leaf">
                   {savedForm === 'access' && (
                     <>
-                      Access saved.{' '}
-                      <Link to="/opportunities" className="underline underline-offset-4">
-                        Find opportunities
+                      Websites saved.{' '}
+                      <Link to="/opportunities#websites" className="underline underline-offset-4">
+                        Find internships
                       </Link>
                     </>
                   )}
@@ -112,14 +107,28 @@ function Profile() {
       )}
 
       <section className="mx-auto flex w-full max-w-7xl flex-col items-start gap-5 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-xl">Logging out also removes these details from this browser.</p>
-        <button
-          type="button"
-          onClick={logOut}
-          className="cursor-pointer rounded-full border border-carriage px-7 pt-3 pb-2.5 font-medium text-carriage transition-colors hover:bg-berth"
-        >
-          Log out
-        </button>
+        <p className="max-w-xl">
+          {isDeleting
+            ? 'Delete your account and every saved application from this browser? This cannot be undone.'
+            : 'Logging out keeps your account in this browser. Delete it if other people use this computer.'}
+        </p>
+        <div className="flex flex-wrap gap-3">
+          {isDeleting ? (
+            <>
+              <Button onClick={removeAccount}>Yes, delete it</Button>
+              <Button tone="outline" onClick={() => setIsDeleting(false)}>
+                Keep it
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button onClick={logOut}>Log out</Button>
+              <Button tone="outline" onClick={() => setIsDeleting(true)}>
+                Delete account
+              </Button>
+            </>
+          )}
+        </div>
       </section>
     </>
   )

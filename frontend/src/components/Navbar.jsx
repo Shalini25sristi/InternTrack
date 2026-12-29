@@ -5,7 +5,7 @@ import { useSession } from '../context/session'
 const links = [
   { to: '/', label: 'Home' },
   { to: '/dashboard', label: 'Dashboard' },
-  { to: '/opportunities', label: 'Opportunities' },
+  { to: '/opportunities', label: 'Find internships' },
   { to: '/about', label: 'About' },
 ]
 
@@ -18,6 +18,8 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const { user } = useSession()
   const closeMenu = () => setIsOpen(false)
+
+  const accountLink = 'rounded-full bg-carriage px-5 pt-2 pb-1.5 font-medium text-white transition-colors hover:bg-carriage-light'
 
   return (
     <header className="sticky top-0 z-20 bg-berth">
@@ -54,7 +56,7 @@ function Navbar() {
 
         <ul
           id="main-links"
-          className={`${isOpen ? 'flex' : 'hidden'} w-full flex-col items-start gap-3 pt-5 pb-2 md:flex md:w-auto md:flex-row md:gap-9 md:p-0`}
+          className={`${isOpen ? 'flex' : 'hidden'} w-full flex-col items-start gap-3 pt-5 pb-2 md:flex md:w-auto md:flex-row md:items-center md:gap-9 md:p-0`}
         >
           {links.map((link) => (
             <li key={link.to}>
@@ -63,6 +65,13 @@ function Navbar() {
               </NavLink>
             </li>
           ))}
+          {!user && (
+            <li className="md:hidden lg:block">
+              <Link to="/signup" onClick={closeMenu} className={accountLink}>
+                Create account
+              </Link>
+            </li>
+          )}
         </ul>
       </nav>
     </header>

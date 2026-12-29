@@ -3,6 +3,7 @@ import { useSession } from '../context/session'
 
 const links = [
   { to: '/dashboard', label: 'Dashboard' },
+  { to: '/opportunities', label: 'Find internships' },
   { to: '/about', label: 'About' },
 ]
 
