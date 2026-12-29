@@ -9,7 +9,7 @@ const links = [
 
 function linkStyle({ isActive }) {
   const line = isActive ? 'border-board' : 'border-transparent hover:border-white/50'
-  return `border-b-4 px-1 py-2 font-semibold ${line}`
+  return `inline-block border-b-4 px-1 py-2 font-semibold ${line}`
 }
 
 function Navbar() {

@@ -31,11 +31,13 @@ const socials = [
   },
 ]
 
+const year = new Date().getFullYear()
+
 function Footer() {
   return (
     <footer className="mt-auto bg-ink text-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
-        <p>© {new Date().getFullYear()} InternTrack, by Shalini Sristi</p>
+        <p>© {year} InternTrack, by Shalini Sristi</p>
 
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
