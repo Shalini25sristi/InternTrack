@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
-import { platforms } from '../data/platforms'
 import { searchListings } from '../utils/listings'
+import BigWebsites from './BigWebsites'
 import Button from './Button'
-import { buttonClass } from './buttonClass'
 import ListingRow from './ListingRow'
-
-const bigWebsites = platforms.filter((platform) => ['linkedin', 'internshala', 'naukri', 'indeed'].includes(platform.id))
+import ListingSources from './ListingSources'
 
 // Real internships that match the search words.
 function LiveListings({ role, city, region }) {
@@ -93,32 +91,8 @@ function LiveListings({ role, city, region }) {
           <p role="alert">{result.moreFailed && !isLoadingMore && 'More internships did not load. Try again.'}</p>
         </div>
       )}
-      {role && !isLoading && (
-        <div className="mt-12 rounded-2xl bg-berth p-6 sm:p-9">
-          <h3 className="text-3xl text-carriage">Search “{role}” on bigger websites</h3>
-          <ul className="mt-5 flex flex-wrap gap-3">
-            {bigWebsites.map((website) => (
-              <li key={website.id}>
-                <a href={website.search(`${role} internship`)} target="_blank" rel="noreferrer" className={buttonClass('outline')}>
-                  {website.name}
-                  <span className="sr-only">, opens in a new tab</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <p className="mt-10 max-w-3xl text-soft">
-        Listings come from{' '}
-        <a href="https://www.cos.youth4work.com/jobs" target="_blank" rel="noreferrer" className="underline underline-offset-4">
-          Youth4work
-        </a>{' '}
-        for India and{' '}
-        <a href="https://www.arbeitnow.com/" target="_blank" rel="noreferrer" className="underline underline-offset-4">
-          Arbeitnow
-        </a>{' '}
-        for Europe. InternTrack does not check them, so look up the company first, and never pay to apply.
-      </p>
+      {role && !isLoading && <BigWebsites role={role} />}
+      <ListingSources />
     </>
   )
 }

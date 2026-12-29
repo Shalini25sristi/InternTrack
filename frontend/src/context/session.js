@@ -41,3 +41,15 @@ export function useWebsites() {
       updateUser({ ownWebsites: [{ id: crypto.randomUUID(), name, page, about: 'Added by you', isOwn: true }, ...own] }),
   }
 }
+
+// The skills found in the resume. They are saved with the account when a student is logged in.
+export function useResume() {
+  const { user, updateUser, guestResume, setGuestResume } = useSession()
+  return {
+    resume: user?.resume ?? guestResume,
+    setResume: (resume) => {
+      setGuestResume(resume)
+      if (user) updateUser({ resume })
+    },
+  }
+}

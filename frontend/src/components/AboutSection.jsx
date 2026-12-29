@@ -11,6 +11,7 @@ const steps = [
 const ready = [
   'Live internship search for India and Europe',
   `A directory of ${platforms.length} internship websites`,
+  'Resume matching, read on your own device',
   'Accounts, saved in one browser',
   'Your own dashboard, dates and notes',
 ]

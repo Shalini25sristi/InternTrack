@@ -7,6 +7,7 @@ InternTrack helps students track applications from every job site, get mentor gu
 ## Working Now
 
 - **Find internships:** live listings from [Youth4work](https://www.cos.youth4work.com/jobs) (India) and [Arbeitnow](https://www.arbeitnow.com/) (Europe), through their public APIs
+- **Match my resume:** finds the skills in a PDF, Word or text resume and ranks live internships by them. The file is read in the browser and never uploaded
 - **Website directory:** 73 internship websites, some opened with the same search words. Students add the ones they use, or any other website
 - **Accounts:** separate student and mentor pages to create an account and log in, saved in one browser with a salted password hash
 - **Dashboard:** saved applications with stages, dates, notes and a progress chart
