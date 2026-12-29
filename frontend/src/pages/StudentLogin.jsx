@@ -1,10 +1,13 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import LoginForm from '../components/LoginForm'
 import LoginLayout from '../components/LoginLayout'
+import { useSession } from '../context/session'
 
 const fields = [
+  { name: 'name', label: 'Full name', autoComplete: 'name' },
+  { name: 'institution', label: 'Institution', autoComplete: 'organization', hint: 'Your college or university' },
   { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
-  { name: 'password', label: 'Password', type: 'password', autoComplete: 'current-password' },
+  { name: 'password', label: 'Password', type: 'password', autoComplete: 'off' },
 ]
 
 const abilities = [
@@ -15,6 +18,14 @@ const abilities = [
 ]
 
 function StudentLogin() {
+  const { logIn } = useSession()
+  const navigate = useNavigate()
+
+  function handleLogIn(details) {
+    logIn({ ...details, role: 'student' })
+    navigate('/dashboard')
+  }
+
   return (
     <LoginLayout
       title="Student login"
@@ -23,18 +34,7 @@ function StudentLogin() {
       abilities={abilities}
       otherLogin={{ question: 'Are you a mentor?', label: 'Go to mentor login', to: '/login/mentor' }}
     >
-      <LoginForm
-        fields={fields}
-        buttonLabel="Log in as a student"
-        notReadyMessage={
-          <>
-            Student accounts are not open yet, so nothing was sent or saved.{' '}
-            <Link to="/dashboard" className="underline underline-offset-4">
-              Open the sample dashboard
-            </Link>
-          </>
-        }
-      />
+      <LoginForm fields={fields} buttonLabel="Log in as a student" onLogIn={handleLogIn} />
     </LoginLayout>
   )
 }

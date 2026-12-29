@@ -1,16 +1,19 @@
+import { useNavigate } from 'react-router-dom'
 import LoginForm from '../components/LoginForm'
 import LoginLayout from '../components/LoginLayout'
+import { useSession } from '../context/session'
 
 const fields = [
+  { name: 'name', label: 'Full name', autoComplete: 'name' },
+  { name: 'institution', label: 'Institution or company', autoComplete: 'organization', hint: 'Where you teach or work' },
   {
     name: 'mentorId',
     label: 'Mentor ID',
-    type: 'text',
     autoComplete: 'off',
-    hint: 'You will get this ID after an admin verifies your qualification.',
+    hint: 'An admin will give you this after verifying you. For the demo, type any ID.',
   },
   { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
-  { name: 'password', label: 'Password', type: 'password', autoComplete: 'current-password' },
+  { name: 'password', label: 'Password', type: 'password', autoComplete: 'off' },
 ]
 
 const abilities = [
@@ -21,6 +24,14 @@ const abilities = [
 ]
 
 function MentorLogin() {
+  const { logIn } = useSession()
+  const navigate = useNavigate()
+
+  function handleLogIn(details) {
+    logIn({ ...details, role: 'mentor' })
+    navigate('/profile')
+  }
+
   return (
     <LoginLayout
       title="Mentor login"
@@ -29,11 +40,7 @@ function MentorLogin() {
       abilities={abilities}
       otherLogin={{ question: 'Are you a student?', label: 'Go to student login', to: '/login/student' }}
     >
-      <LoginForm
-        fields={fields}
-        buttonLabel="Log in as a mentor"
-        notReadyMessage="Mentor accounts are not open yet, so nothing was sent or saved."
-      />
+      <LoginForm fields={fields} buttonLabel="Log in as a mentor" onLogIn={handleLogIn} />
     </LoginLayout>
   )
 }
