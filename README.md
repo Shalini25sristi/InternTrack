@@ -2,13 +2,18 @@
 
 InternTrack helps students track applications from every job site, get mentor guidance and tailor resumes with an AI agent.
 
-> Status: the frontend skeleton is running with sample data. The features below are planned, not built yet.
+> Status: the frontend works on its own. Accounts and applications are saved in the browser until the backend is built.
+
+## Working Now
+
+- **Find internships:** live listings from [Youth4work](https://www.cos.youth4work.com/jobs) (India) and [Arbeitnow](https://www.arbeitnow.com/) (Europe), through their public APIs
+- **Website directory:** 28 internship websites, some opened with the same search words
+- **Accounts:** separate student and mentor pages to create an account and log in, saved in one browser with a salted password hash
+- **Dashboard:** saved applications with stages, dates, notes and a progress chart
 
 ## Planned Features
 
-- **Role-based login:** separate dashboards for students, mentors and an administrator
-- **Application tracker:** status, deadlines and replies for every website in one place
-- **Apply hub:** open listings on Internshala, Naukri or Indeed and save them to the tracker
+- **Role-based accounts on every device:** separate dashboards for students, mentors and an administrator
 - **Mentor selection:** browse verified mentors by qualification and send requests
 - **Mentor dashboard:** accept requests, view shared applications and give feedback
 - **AI agent:** compare resumes with job descriptions, draft tailored resumes and cover letters, and update the tracker after student approval

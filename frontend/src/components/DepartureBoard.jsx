@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom'
-import { sampleToday } from '../data/sample'
-import { daysBetween, formatDate } from '../utils/dates'
+import { daysAway, daysBetween, formatDate } from '../utils/dates'
 
 // Lists the next dates in the style of a station departure board.
-function DepartureBoard({ applications }) {
+function DepartureBoard({ applications, today }) {
   return (
     <ol className="overflow-hidden rounded-2xl bg-ink text-berth">
       {applications.map((application) => (
@@ -14,10 +13,10 @@ function DepartureBoard({ applications }) {
           >
             <span className="font-display text-3xl text-brass">{formatDate(application.nextDate)}</span>
             <span>
-              <span className="block text-xl font-medium text-white">{application.nextStep}</span>
+              <span className="block text-xl font-medium text-white">{application.nextStep || 'Something to do'}</span>
               {application.role}, {application.company.name}
             </span>
-            <span className="text-brass">In {daysBetween(sampleToday, application.nextDate)} days</span>
+            <span className="text-brass">{daysAway(daysBetween(today, application.nextDate))}</span>
           </Link>
         </li>
       ))}

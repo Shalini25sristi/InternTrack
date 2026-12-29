@@ -1,7 +1,9 @@
 import { Link, useParams } from 'react-router-dom'
 import DetailList from '../components/DetailList'
+import MyApplication from '../components/MyApplication'
 import PageHeader from '../components/PageHeader'
 import RouteLine from '../components/RouteLine'
+import { useApplications } from '../context/session'
 import { sampleApplications } from '../data/sample'
 import { formatDate } from '../utils/dates'
 import NotFound from './NotFound'
@@ -10,8 +12,11 @@ const externalLink = 'text-leaf underline decoration-1 underline-offset-6 hover:
 
 function ApplicationDetails() {
   const { id } = useParams()
+  const { applications } = useApplications()
+  const ownApplication = applications.find((item) => item.id === id)
   const application = sampleApplications.find((item) => String(item.id) === id)
 
+  if (ownApplication) return <MyApplication application={ownApplication} />
   if (!application) return <NotFound />
 
   const { company } = application

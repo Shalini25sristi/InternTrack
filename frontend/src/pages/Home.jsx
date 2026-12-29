@@ -16,15 +16,15 @@ const mainFeature = {
 const features = [
   {
     title: 'A resume for each role',
-    description: 'Keep separate versions, and remember which one you sent.',
+    description: 'Soon you will keep separate versions, and see which one you sent.',
     image: '/images/resume.svg',
     action: { label: 'Read how it will work', to: '/about' },
   },
   {
     title: 'A mentor you choose',
-    description: 'Share one application and get feedback before you apply.',
+    description: 'Soon you will share one application and get feedback before you apply.',
     image: '/images/mentor.svg',
-    action: { label: 'See the mentor login', to: '/login/mentor' },
+    action: { label: 'Create a mentor account', to: '/signup/mentor' },
   },
 ]
 
@@ -34,9 +34,9 @@ function Home() {
       <title>InternTrack: know where every application stands</title>
       <Hero
         headline="Know where every application stands"
-        subheadline="Follow each internship from the day you save it to the day you hear back, whether you found it on Internshala, Naukri, Indeed or a company website."
-        ctaLabel="Open the sample dashboard"
-        ctaTo="/dashboard"
+        subheadline="Search live internships, open every other job website from one page, and follow each application until you hear back."
+        ctaLabel="Find internships"
+        ctaTo="/opportunities"
       >
         <JourneyScene />
       </Hero>
@@ -88,8 +88,8 @@ function Home() {
       </section>
 
       <section className="mx-auto flex w-full max-w-7xl flex-col items-start gap-8 px-5 py-20 sm:px-8 md:flex-row md:items-center md:justify-between lg:py-24">
-        <h2 className="max-w-xl text-4xl tracking-[-0.01em] text-carriage">Look around before accounts open</h2>
-        <ButtonLink to="/dashboard">Open the sample dashboard</ButtonLink>
+        <h2 className="max-w-xl text-4xl tracking-[-0.01em] text-carriage">Start with one internship</h2>
+        <ButtonLink to="/signup">Create your account</ButtonLink>
       </section>
     </>
   )

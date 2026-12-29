@@ -5,13 +5,15 @@ import RouteLine from './RouteLine'
 // Shows an application as a train ticket. The stub turns green when there is an offer.
 function Ticket({ application }) {
   const latest = application.history.at(-1)
+  // "₹20,000 a month" is shown as a large amount with "a month" below it.
+  const [amount, period] = (application.stipend || '').split(/ (?=a (?:month|year)$)/)
 
   return (
     <article className="drop-shadow-[0_10px_18px_rgb(74_16_38/0.14)]">
       <div className="ticket h-full bg-white">
-        <div className="p-6 sm:p-8">
+        <div className="min-w-0 p-6 sm:p-8">
           <p className="text-soft">{application.company.name}</p>
-          <h3 className="mt-1 text-3xl">{application.role}</h3>
+          <h3 className="mt-1 text-3xl wrap-anywhere">{application.role}</h3>
           <div className="mt-6">
             <RouteLine stage={application.stage} />
           </div>
@@ -24,10 +26,12 @@ function Ticket({ application }) {
             application.stage === 'Offer' ? 'bg-leaf' : 'bg-carriage'
           }`}
         >
-          <p className="leading-snug">
-            <span className="block text-2xl font-medium">{application.stipend.split(' ')[0]}</span>
-            a month
-            <span className="mt-1 block sm:mt-4">Starts {application.startDate}</span>
+          <p className="min-w-0 leading-snug wrap-anywhere">
+            {amount ? <span className="block text-2xl font-medium">{amount}</span> : 'Stipend not listed'}
+            {period}
+            <span className="mt-1 block sm:mt-4">
+              {application.startDate ? `Starts ${application.startDate}` : `Found on ${application.source}`}
+            </span>
           </p>
           <div className="shrink-0">
             <ButtonLink to={`/dashboard/applications/${application.id}`} tone="brass">

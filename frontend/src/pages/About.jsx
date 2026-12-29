@@ -8,8 +8,13 @@ const steps = [
   { title: 'Record the reply', text: 'Update the stage when the company answers, and see the next date on your dashboard.' },
 ]
 
-const ready = ['Sample dashboard with filters', 'Application details', 'Progress chart', 'Demo login, profile and website searches']
-const next = ['Accounts and saved data', 'Mentor requests and feedback', 'Resume match with Proof Check', 'AI agent that asks before each change']
+const ready = [
+  'Live internship search for India and Europe',
+  'A directory of 28 internship websites',
+  'Accounts, saved in one browser',
+  'Your own dashboard, dates and notes',
+]
+const next = ['Accounts that work on every device', 'Mentor requests and feedback', 'Resume match with Proof Check', 'AI agent that asks before each change']
 
 function About() {
   return (

@@ -1,27 +1,31 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { sampleToday, stages } from '../data/sample'
-import { daysBetween, formatDate } from '../utils/dates'
-
-const chartStart = '2026-11-23'
-const totalDays = daysBetween(chartStart, sampleToday)
-const dateMarks = ['2026-12-01', '2026-12-08', '2026-12-15', '2026-12-22', sampleToday]
+import { stages } from '../data/sample'
+import { addDays, daysBetween, formatDate } from '../utils/dates'
 
 // Positions are percentages, so the chart fits any screen.
-const xOf = (date) => (daysBetween(chartStart, date) / totalDays) * 100
 const yOf = (stage) => 100 - (stages.indexOf(stage) / (stages.length - 1)) * 100
-
-function pathOf(application) {
-  const points = application.history.map((step) => `${xOf(step.date)},${yOf(step.stage)}`)
-  points.push(`100,${yOf(application.stage)}`)
-  return `M${points.join('L')}`
-}
 
 // Based on railway timetable graphs: time runs across and stages run up,
 // so a steeper line means the application moved faster.
-function JourneyChart({ applications }) {
+function JourneyChart({ applications, today }) {
   const [selectedId, setSelectedId] = useState(applications[0].id)
-  const selected = applications.find((application) => application.id === selectedId)
+  const selected = applications.find((application) => application.id === selectedId) ?? applications[0]
+
+  // The chart starts just before the first date, and always shows at least 8 days.
+  const firstDate = applications.map((application) => application.history[0].date).sort()[0]
+  const totalDays = Math.max(8, daysBetween(firstDate, today) + 2)
+  const chartStart = addDays(today, -totalDays)
+  const markGap = Math.ceil(totalDays / 5)
+  const dateMarks = [4, 3, 2, 1, 0].map((count) => addDays(today, -count * markGap)).filter((date) => date >= chartStart)
+  const xOf = (date) => (daysBetween(chartStart, date) / totalDays) * 100
+
+  function pathOf(application) {
+    const points = application.history.map((step) => `${xOf(step.date)},${yOf(step.stage)}`)
+    points.push(`100,${yOf(application.stage)}`)
+    return `M${points.join('L')}`
+  }
+
   // The selected line is drawn last so that it sits on top.
   const ordered = [...applications.filter((application) => application !== selected), selected]
 
@@ -38,10 +42,10 @@ function JourneyChart({ applications }) {
             key={date}
             style={{ left: `${xOf(date)}%` }}
             className={`absolute top-full mt-4 whitespace-nowrap ${
-              date === sampleToday ? '-translate-x-[85%] text-brass' : `-translate-x-1/2 ${index % 2 ? 'hidden sm:block' : ''}`
+              date === today ? '-translate-x-[85%] text-brass' : `-translate-x-1/2 ${(dateMarks.length - index) % 2 === 0 ? 'hidden sm:block' : ''}`
             }`}
           >
-            {date === sampleToday ? 'Today' : formatDate(date, true)}
+            {date === today ? 'Today' : formatDate(date, true)}
           </span>
         ))}
         <div className="absolute inset-y-0 right-0 border-r border-dashed border-brass/60" />
