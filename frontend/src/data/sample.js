@@ -2,6 +2,9 @@
 // The backend will replace this in a later week.
 export const stages = ['Saved', 'Applied', 'Interview', 'Offer']
 
+// The sample dashboard always shows this day, so the dates below make sense together.
+export const sampleToday = '2026-12-29'
+
 export const sampleApplications = [
   {
     id: 1,
@@ -9,7 +12,13 @@ export const sampleApplications = [
     position: 'Internship, full time',
     source: 'Internshala',
     stage: 'Interview',
-    nextStep: 'Technical interview on 6 January 2027 at 11:00 AM',
+    history: [
+      { stage: 'Saved', date: '2026-12-10' },
+      { stage: 'Applied', date: '2026-12-15' },
+      { stage: 'Interview', date: '2026-12-27' },
+    ],
+    nextDate: '2027-01-06',
+    nextStep: 'Technical interview at 11:00 AM',
     location: 'Bengaluru, Karnataka',
     workMode: 'Hybrid, 3 days in office',
     stipend: '₹20,000 a month',
@@ -41,7 +50,11 @@ export const sampleApplications = [
     position: 'Internship, part time',
     source: 'Naukri',
     stage: 'Applied',
-    nextStep: 'Waiting for a reply since 22 December 2026',
+    history: [
+      { stage: 'Saved', date: '2026-12-19' },
+      { stage: 'Applied', date: '2026-12-22' },
+    ],
+    nextStep: 'Waiting for a reply',
     location: 'Pune, Maharashtra',
     workMode: 'In office',
     stipend: '₹15,000 a month',
@@ -73,7 +86,14 @@ export const sampleApplications = [
     position: 'Internship, full time',
     source: 'Indeed',
     stage: 'Offer',
-    nextStep: 'Reply to the offer by 4 January 2027',
+    history: [
+      { stage: 'Saved', date: '2026-11-25' },
+      { stage: 'Applied', date: '2026-11-28' },
+      { stage: 'Interview', date: '2026-12-14' },
+      { stage: 'Offer', date: '2026-12-26' },
+    ],
+    nextDate: '2027-01-04',
+    nextStep: 'Last day to reply to the offer',
     location: 'Anywhere in India',
     workMode: 'Remote',
     stipend: '₹18,000 a month',
@@ -96,6 +116,40 @@ export const sampleApplications = [
       reviews: [
         { by: 'Former design intern', rating: 5, text: 'I presented my own designs to the client and got detailed feedback.' },
         { by: 'Former research intern', rating: 4, text: 'Flexible hours. Remote work needs you to ask for help early.' },
+      ],
+    },
+  },
+  {
+    id: 4,
+    role: 'Backend intern',
+    position: 'Internship, full time',
+    source: 'Banyan careers page',
+    stage: 'Saved',
+    history: [{ stage: 'Saved', date: '2026-12-28' }],
+    nextDate: '2027-01-08',
+    nextStep: 'Last day to apply',
+    location: 'Hyderabad, Telangana',
+    workMode: 'Hybrid, 2 days in office',
+    stipend: '₹22,000 a month',
+    duration: '6 months',
+    startDate: '15 February 2027',
+    deadline: '8 January 2027',
+    appliedOn: 'Not applied yet',
+    openings: 3,
+    resume: 'Not chosen yet',
+    about: 'Build and document the services behind an accounting app for small shops.',
+    skills: ['Node.js', 'Express', 'PostgreSQL', 'REST APIs'],
+    company: {
+      name: 'Banyan Ledger',
+      about: 'A team that makes accounting software for family-run shops.',
+      industry: 'Business software',
+      size: '51 to 200 people',
+      website: 'https://example.com',
+      linkedin: 'https://www.linkedin.com',
+      rating: 4,
+      reviews: [
+        { by: 'Former backend intern', rating: 4, text: 'My mentor reviewed every change, and I learned to write proper tests.' },
+        { by: 'Former support intern', rating: 4, text: 'Calm office and fixed hours. The first two weeks are mostly reading.' },
       ],
     },
   },
