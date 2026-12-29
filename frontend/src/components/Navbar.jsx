@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { useSession } from '../context/session'
 
 const links = [
   { to: '/', label: 'Home' },
   { to: '/dashboard', label: 'Dashboard' },
+  { to: '/opportunities', label: 'Opportunities' },
   { to: '/about', label: 'About' },
 ]
 
@@ -14,6 +16,7 @@ function linkStyle({ isActive }) {
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const { user } = useSession()
   const closeMenu = () => setIsOpen(false)
 
   return (
@@ -25,10 +28,10 @@ function Navbar() {
         </Link>
 
         <Link
-          to="/login"
+          to={user ? '/profile' : '/login'}
           onClick={closeMenu}
-          aria-label="Log in"
-          className="grid size-11 place-items-center rounded-full hover:bg-berth-deep md:order-last"
+          aria-label={user ? 'Your profile' : 'Log in'}
+          className={`grid size-11 place-items-center rounded-full hover:bg-berth-deep md:order-last ${user ? 'bg-carriage text-white hover:text-ink' : ''}`}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 fill-none stroke-current stroke-[1.5]">
             <circle cx="12" cy="8" r="4" />

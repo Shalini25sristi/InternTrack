@@ -4,6 +4,7 @@ import Card from '../components/Card'
 import JourneyChart from '../components/JourneyChart'
 import PageHeader from '../components/PageHeader'
 import RouteLine from '../components/RouteLine'
+import { useSession } from '../context/session'
 import { sampleApplications, sampleToday, stages } from '../data/sample'
 import { daysBetween, formatDate } from '../utils/dates'
 
@@ -12,13 +13,14 @@ const upcoming = sampleApplications
   .sort((a, b) => a.nextDate.localeCompare(b.nextDate))
 
 function Dashboard() {
+  const { user } = useSession()
   const [filter, setFilter] = useState('All')
   const shown = sampleApplications.filter((application) => filter === 'All' || application.stage === filter)
 
   return (
     <>
       <title>Dashboard | InternTrack</title>
-      <PageHeader title="Dashboard">
+      <PageHeader title={user ? `Welcome, ${user.name.split(' ')[0]}` : 'Dashboard'}>
         You have {sampleApplications.length} applications and {upcoming.length} dates to remember. Everything here is sample data until
         accounts open.
       </PageHeader>

@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
+import { useSession } from '../context/session'
 
 const links = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/about', label: 'About' },
-  { to: '/login', label: 'Log in' },
 ]
 
 // The LinkedIn and Instagram links are placeholders until InternTrack has its own pages.
@@ -34,6 +34,9 @@ const socials = [
 const year = new Date().getFullYear()
 
 function Footer() {
+  const { user } = useSession()
+  const accountLink = user ? { to: '/profile', label: 'Your profile' } : { to: '/login', label: 'Log in' }
+
   return (
     <footer className="mt-auto bg-carriage text-berth">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
@@ -41,7 +44,7 @@ function Footer() {
 
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {links.map((link) => (
+            {[...links, accountLink].map((link) => (
               <li key={link.to}>
                 <Link to={link.to} className="inline-block py-2 underline-offset-4 hover:underline">
                   {link.label}
