@@ -20,7 +20,7 @@ function Navbar() {
   const closeMenu = () => setIsOpen(false)
 
   return (
-    <header className="bg-berth">
+    <header className="sticky top-0 z-20 bg-berth">
       <nav aria-label="Main" className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-8 px-5 py-4 sm:px-8">
         <Link to="/" onClick={closeMenu} className="mr-auto flex items-center gap-3 font-display text-2xl text-carriage">
           <img src="/favicon.svg" alt="" className="size-8" />

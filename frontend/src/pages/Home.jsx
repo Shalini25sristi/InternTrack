@@ -1,8 +1,9 @@
 import ButtonLink from '../components/ButtonLink'
 import Card from '../components/Card'
 import Hero from '../components/Hero'
-import JourneyChart from '../components/JourneyChart'
+import JourneyScene from '../components/JourneyScene'
 import ProofPreview from '../components/ProofPreview'
+import Ticket from '../components/Ticket'
 import { sampleApplications } from '../data/sample'
 
 const mainFeature = {
@@ -37,14 +38,28 @@ function Home() {
         ctaLabel="Open the sample dashboard"
         ctaTo="/dashboard"
       >
-        <div className="bg-carriage">
-          <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
-            <h2 className="text-3xl text-white">Four sample applications, five weeks</h2>
-            <p className="mt-2 max-w-xl text-berth">The steeper the line, the faster it moved. Choose one to follow it.</p>
-            <JourneyChart applications={sampleApplications} />
+        <JourneyScene />
+      </Hero>
+
+      <section className="overflow-hidden bg-berth">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-x-16 gap-y-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-5">
+            <h2 className="text-4xl tracking-[-0.01em] text-carriage sm:text-5xl">Every application gets a ticket</h2>
+            <p className="mt-5 max-w-md text-xl">
+              The role, the progress, the stipend and the start date, in the same place every time. A green stub means you have an offer.
+            </p>
+            <p className="mt-4 text-soft">These companies are made up.</p>
+          </div>
+          <div className="space-y-6 lg:col-span-7 lg:space-y-0">
+            <div className="lg:-rotate-2">
+              <Ticket application={sampleApplications[2]} />
+            </div>
+            <div className="lg:-mt-6 lg:ml-10 lg:rotate-1">
+              <Ticket application={sampleApplications[0]} />
+            </div>
           </div>
         </div>
-      </Hero>
+      </section>
 
       <section className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <h2 className="max-w-2xl text-4xl tracking-[-0.01em] text-carriage sm:text-5xl">Less time remembering, more time applying</h2>

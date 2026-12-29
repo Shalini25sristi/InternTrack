@@ -38,7 +38,7 @@ function Footer() {
   const accountLink = user ? { to: '/profile', label: 'Your profile' } : { to: '/login', label: 'Log in' }
 
   return (
-    <footer className="mt-auto bg-carriage text-berth">
+    <footer className="mt-auto border-t border-berth/15 bg-carriage text-berth">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
         <p>© {year} InternTrack, by Shalini Sristi</p>
 

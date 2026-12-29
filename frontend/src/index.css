@@ -17,6 +17,14 @@
   --color-soft: #66505a;
   --animate-journey: journey 1800ms cubic-bezier(0.6, 0, 0.2, 1) both;
 
+  --animate-arrive: arrive 2200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes arrive {
+    from {
+      transform: translateX(-45%);
+    }
+  }
+
   @keyframes journey {
     from {
       clip-path: inset(-20px 100% -20px -20px);
@@ -40,5 +48,32 @@
 
   :focus-visible {
     @apply rounded-sm outline-2 outline-offset-4 outline-current;
+  }
+}
+
+/* A ticket is a wide part and a stub, with two half-circles cut out where they meet.
+   The stub sits underneath on phones and on the right on larger screens. */
+@layer components {
+  .ticket {
+    --stub: 8.5rem;
+    --cut: #0000 0.7rem, #000 0.75rem;
+    display: grid;
+    grid-template-rows: 1fr var(--stub);
+    border-radius: 1rem;
+    overflow: hidden;
+    mask:
+      radial-gradient(circle at 0 calc(100% - var(--stub)), var(--cut)) intersect,
+      radial-gradient(circle at 100% calc(100% - var(--stub)), var(--cut));
+  }
+
+  @media (min-width: 40rem) {
+    .ticket {
+      --stub: 12.5rem;
+      grid-template-columns: 1fr var(--stub);
+      grid-template-rows: auto;
+      mask:
+        radial-gradient(circle at calc(100% - var(--stub)) 0, var(--cut)) intersect,
+        radial-gradient(circle at calc(100% - var(--stub)) 100%, var(--cut));
+    }
   }
 }
